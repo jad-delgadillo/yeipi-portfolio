@@ -3,10 +3,33 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import { HeadlineReveal } from "@/components/motion/headline-reveal";
+import { ScrollFocus } from "@/components/motion/scroll-highlight";
 import { Reveal } from "@/components/reveal";
 import { services } from "@/lib/site-content";
 
 export function ServicesSection() {
+  return (
+    <section className="landing-services" id="services" aria-labelledby="services-title">
+      <div className="landing-section-shell landing-services-shell">
+        <div className="landing-services-intro">
+          <HeadlineReveal id="services-title" text="Qué puedes contratar" />
+          <p>Desde una pieza para un lanzamiento hasta contenido para publicar cada mes.</p>
+        </div>
+        <dl>
+          {services.map(({ title, description }) => (
+            <ScrollFocus key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </ScrollFocus>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function ServicesShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (

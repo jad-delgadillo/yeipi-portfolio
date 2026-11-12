@@ -1,78 +1,123 @@
 "use client";
 
-import { CTAButton } from "@/components/cta-button";
-import { heroVideo } from "@/lib/site-content";
+import { ArrowRight, Pause, Play } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { appleEase, HeadlineReveal } from "@/components/motion/headline-reveal";
+import { brand, heroVideo } from "@/lib/site-content";
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  // As the hero scrolls away, the frame settles back and the copy lifts out.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const frameScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const frameRadius = useTransform(scrollYProgress, [0, 1], [38, 64]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const copyY = useTransform(scrollYProgress, [0, 0.7], [0, -90]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    void video.play().catch(() => {});
+  }, []);
+
+  function toggleVideo() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) void video.play().catch(() => {});
+    else video.pause();
+  }
+
+  const enter = (delay: number) =>
+    reduceMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.4, delay } }
+      : {
+          initial: { opacity: 0, y: 18, filter: "blur(6px)" },
+          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          transition: { duration: 1, delay, ease: appleEase },
+        };
+
   return (
-    <section className="hero-shell" id="top" aria-labelledby="hero-title">
-      <div className="md:flex  md:block hidden absolute z-20 top-10 text-white left-0 px-12 md:w-full md:justify-between font-bold opacity-80 text-sm" aria-hidden="true">
-            <span>el yeipi</span>
-            <span>portfolio</span>
-          </div>
-      <div className="hero-section">
-        <div className="hero-media">
-          <video
-            aria-hidden="true"
-            autoPlay
+    <section className="hero-shell landing-hero" id="top" aria-labelledby="hero-title" ref={sectionRef}>
+      <motion.div
+        className="hero-section"
+        style={reduceMotion ? undefined : { scale: frameScale, borderRadius: frameRadius }}
+      >
+        <motion.div
+          aria-hidden="true"
+          className="hero-media"
+          style={reduceMotion ? undefined : { scale: mediaScale }}
+        >
+          <motion.video
+            animate={{ opacity: 1, scale: 1 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
             loop
             muted
+            onPause={() => setIsPlaying(false)}
+            onPlay={() => setIsPlaying(true)}
             playsInline
             poster={heroVideo.poster}
-            preload="metadata"
+            preload="none"
+            ref={videoRef}
+            transition={{ duration: 2.2, ease: appleEase }}
           >
             <source src={heroVideo.src} type="video/mp4" />
-          </video>
+          </motion.video>
           <div className="hero-scrim" />
+        </motion.div>
+
+        <div className="hero-content landing-hero-content">
+          <motion.header className="landing-hero-nav" {...enter(0.1)}>
+            <a href="#top">{brand.name}</a>
+            <nav aria-label="Navegación principal">
+              <a href="#work">Proyectos</a>
+              <a href="#services">Servicios</a>
+              <a href="#contact">Contacto</a>
+            </nav>
+          </motion.header>
+
+          <motion.div
+            className="landing-hero-copy"
+            style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}
+          >
+            <HeadlineReveal
+              as="h1"
+              delay={0.35}
+              id="hero-title"
+              text="Historias reales, hechas cine."
+              trigger="mount"
+            />
+            <motion.p {...enter(0.95)}>
+              Producción de video y fotografía para marcas, eventos y bodas. Desde Guadalajara.
+            </motion.p>
+            <motion.div className="landing-hero-actions" {...enter(1.1)}>
+              <a className="landing-action" href="#contact">
+                Cotizar proyecto <ArrowRight aria-hidden="true" size={17} />
+              </a>
+              <a className="landing-hero-work" href="#work">Ver proyectos</a>
+            </motion.div>
+          </motion.div>
+
+          <motion.button
+            aria-label={isPlaying ? "Pausar video de portada" : "Reproducir video de portada"}
+            className="landing-hero-motion"
+            onClick={toggleVideo}
+            type="button"
+            {...enter(1.3)}
+          >
+            {isPlaying ? <Pause aria-hidden="true" size={17} /> : <Play aria-hidden="true" size={17} />}
+          </motion.button>
         </div>
-
-        <div className="hero-content app-profile">
-          <div className="flex md:hidden block w-full justify-between font-bold opacity-80 text-sm" aria-hidden="true">
-            <span>el yeipi</span>
-            <span>portfolio</span>
-          </div>
-
-          {/* Mobile Hero Copy card */}
-          <div className="hero-card-mobile block md:hidden flex flex-col bg-transparent backdrop-blur-lg backdrop-filter backdrop-brightness-50 border-white/10 border-[1px] rounded-3xl p-4">
-            <div className="flex flex-col gap-2 mb-2">
-              <h1 id="hero-title-mobile" className="font-light text-3xl">
-                Historias reales, hechas cine.
-              </h1>
-              <p className="text-xs">
-                Contenido cinematográfico para marcas, espacios y experiencias.
-              </p>
-            </div>
-
-            <div className="profile-actions">
-              <CTAButton href="#work">Ver proyectos</CTAButton>
-              <a className="ghost-action border-none!" href="#contact">
-                Hablemos
-              </a>
-            </div>
-          </div>
-
-          {/* Desktop Hero Layout: Centered copy & action buttons */}
-          <div className="hero-bottom-row hidden md:flex">
-            <div className="desktop-hero-copy">
-              
-              {/* <p className="hero-kicker">el yeipi</p> */}
-              <h1 id="hero-title" className="hero-title-font">Historias reales, hechas cine.</h1>
-              <p className="desktop-hero-description hero-description-font">
-                Contenido cinematográfico para marcas, espacios y experiencias.
-              </p>
-            </div>
-
-            <div className="desktop-hero-actions">
-              <a className="hero-btn hero-btn-bright" href="#work">
-                Ver proyectos
-              </a>
-              <a className="hero-btn hero-btn-dark" href="#contact">
-                Hablemos
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
