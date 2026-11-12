@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Copy } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { HeadlineReveal } from "@/components/motion/headline-reveal";
 import { brand } from "@/lib/site-content";
@@ -11,6 +11,24 @@ const showBookingOption = false;
 export function ContactCta() {
   const [draft, setDraft] = useState("");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const projectRef = useRef<HTMLTextAreaElement>(null);
+
+  // "Cotizar este servicio" in the services section starts the message for the visitor.
+  useEffect(() => {
+    function prefill(event: Event) {
+      const service = (event as CustomEvent<{ service?: string }>).detail?.service;
+      const field = projectRef.current;
+      if (!field || !service) return;
+      const line = `Me interesa: ${service}.`;
+      if (!field.value.includes(line)) field.value = field.value ? `${line}\n${field.value}` : `${line} `;
+      field.setCustomValidity("");
+      setDraft("");
+      field.focus({ preventScroll: true });
+      field.setSelectionRange(field.value.length, field.value.length);
+    }
+    window.addEventListener("contact:prefill", prefill);
+    return () => window.removeEventListener("contact:prefill", prefill);
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,6 +105,7 @@ export function ContactCta() {
               id="contact-project"
               maxLength={1000}
               name="project"
+              ref={projectRef}
               onInput={(event) => event.currentTarget.setCustomValidity("")}
               required
               rows={3}

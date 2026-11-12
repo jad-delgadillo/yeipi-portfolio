@@ -207,6 +207,14 @@ export const services = [
     description:
       "Historias reales, hechas cine, para mostrar tu espacio, producto y la experiencia de estar ahí.",
     ideal: "Cafés, restaurantes, estudios, tiendas y marcas de lifestyle.",
+    // TODO(cliente): confirmar qué incluye y tiempos reales.
+    includes: [
+      "Llamada para definir idea y tono",
+      "Jornada de grabación en tu espacio",
+      "Edición, color y diseño de sonido",
+      "Versiones vertical y horizontal",
+    ],
+    turnaround: "Entrega en 7 a 10 días",
     image:
       "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/historias%20de%20marca/poster.jpg",
   },
@@ -216,6 +224,14 @@ export const services = [
     description:
       "La energía de una fecha convertida en una pieza que conserva el ambiente y hace que otros quieran vivirlo.",
     ideal: "Carreras, pop-ups, aperturas, talleres y eventos de marca.",
+    // TODO(cliente): confirmar qué incluye y tiempos reales.
+    includes: [
+      "Cobertura durante el evento",
+      "Aftermovie principal",
+      "Clips cortos para historias y reels",
+      "Adelanto para publicar al día siguiente",
+    ],
+    turnaround: "Aftermovie en 5 a 7 días",
     image:
       "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/restaurantes%20y%20bares/habanero%20negro/poster.jpg",
   },
@@ -225,6 +241,14 @@ export const services = [
     description:
       "Producción continua para mantener una presencia visual consistente sin repetir siempre la misma fórmula.",
     ideal: "Marcas que necesitan reels, cápsulas y fotografía cada mes.",
+    // TODO(cliente): confirmar qué incluye y tiempos reales.
+    includes: [
+      "Planeación mensual de contenido",
+      "Sesiones de grabación programadas",
+      "Reels y cápsulas editados",
+      "Fotografía para redes",
+    ],
+    turnaround: "Calendario mensual",
     image:
       "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/sports/poster.jpg",
   },
@@ -234,6 +258,14 @@ export const services = [
     description:
       "Un complemento visual para construir presencia con retratos, producto, espacios y detalles cuidados.",
     ideal: "Campañas, perfiles, producto, lifestyle y materiales de marca.",
+    // TODO(cliente): confirmar qué incluye y tiempos reales.
+    includes: [
+      "Dirección de la sesión",
+      "Retrato, producto o espacios",
+      "Selección y edición de color",
+      "Archivos en alta resolución",
+    ],
+    turnaround: "Entrega en 5 a 7 días",
     image:
       "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/editorial/poster.jpg",
   },
@@ -243,6 +275,14 @@ export const services = [
     description:
       "Una línea especializada para recordar el día desde lo real: menos pose, más memoria, gesto y atmósfera.",
     ideal: "Bodas íntimas, celebraciones familiares y recuerdos con sensibilidad documental.",
+    // TODO(cliente): confirmar qué incluye y tiempos reales.
+    includes: [
+      "Cobertura documental del día",
+      "Película principal",
+      "Adelanto para compartir",
+      "Master digital en alta calidad",
+    ],
+    turnaround: "Película en 6 a 8 semanas",
     image:
       "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/bodas/JESSE%CC%81%20%26%20HILDA/poster.jpg",
   },
@@ -252,14 +292,33 @@ export const process = [
   {
     title: "Platicamos",
     text: "Cuéntame qué haces, qué quieres comunicar y qué viene próximamente. No necesitas llegar con la idea resuelta.",
+    // TODO(cliente): confirmar duración y tiempos de respuesta.
+    details: ["Llamada de 30 minutos", "Propuesta y cotización en 48 horas"],
+    // TODO(cliente): reemplazar por material detrás de cámara.
+    media: {
+      video: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/editorial/ffmpeg%20Corro.mp4",
+      poster: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/editorial/poster.jpg",
+    },
   },
   {
     title: "Creamos",
     text: "Aterrizamos la idea y grabamos buscando momentos naturales, movimiento y detalles que le den personalidad.",
+    // TODO(cliente): confirmar.
+    details: ["Lista de momentos clave", "Grabación con equipo de cine"],
+    media: {
+      video: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/sports/ffmpeg%20hyrox.mp4",
+      poster: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/sports/poster.jpg",
+    },
   },
   {
     title: "Lo convertimos en contenido",
     text: "Edición, color, sonido y entrega de las piezas listas para publicar, compartir o lanzar.",
+    // TODO(cliente): confirmar número de revisiones.
+    details: ["Dos rondas de cambios", "Formatos listos para cada red"],
+    media: {
+      video: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/historias%20de%20marca/ffmpeg%20rodo%20padilla%20herramientas.mp4",
+      poster: "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/historias%20de%20marca/poster.jpg",
+    },
   },
 ];
 

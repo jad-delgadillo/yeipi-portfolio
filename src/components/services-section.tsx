@@ -1,30 +1,198 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
-import { HeadlineReveal } from "@/components/motion/headline-reveal";
-import { ScrollFocus } from "@/components/motion/scroll-highlight";
+import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { appleEase, HeadlineReveal } from "@/components/motion/headline-reveal";
 import { Reveal } from "@/components/reveal";
 import { services } from "@/lib/site-content";
 
+type Service = (typeof services)[number];
+
 export function ServicesSection() {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const skipFocusRestore = useRef(false);
+  const [openService, setOpenService] = useState<Service | null>(null);
+  const [edges, setEdges] = useState({ atStart: true, atEnd: false });
+  const reduceMotion = useReducedMotion();
+
+  function updateEdges() {
+    const track = trackRef.current;
+    if (!track) return;
+    setEdges({
+      atStart: track.scrollLeft <= 4,
+      atEnd: track.scrollLeft + track.clientWidth >= track.scrollWidth - 4,
+    });
+  }
+
+  useEffect(() => {
+    updateEdges();
+    window.addEventListener("resize", updateEdges);
+    return () => window.removeEventListener("resize", updateEdges);
+  }, []);
+
+  function page(direction: 1 | -1) {
+    const track = trackRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({
+      left: direction * (card.offsetWidth + gap),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }
+
+  function openDetails(service: Service, opener: HTMLButtonElement) {
+    openerRef.current = opener;
+    setOpenService(service);
+    dialogRef.current?.showModal();
+  }
+
+  function quote(service: Service) {
+    skipFocusRestore.current = true;
+    dialogRef.current?.close();
+    window.dispatchEvent(new CustomEvent("contact:prefill", { detail: { service: service.title } }));
+    document.getElementById("contact")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  const cardVariants = {
+    hidden: { opacity: 0, x: reduceMotion ? 0 : 80 },
+    visible: (index: number) => ({
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.9, delay: index * 0.08, ease: appleEase },
+    }),
+  };
+
   return (
     <section className="landing-services" id="services" aria-labelledby="services-title">
-      <div className="landing-section-shell landing-services-shell">
+      <div className="services-gallery-head">
         <div className="landing-services-intro">
           <HeadlineReveal id="services-title" text="Qué puedes contratar" />
           <p>Desde una pieza para un lanzamiento hasta contenido para publicar cada mes.</p>
         </div>
-        <dl>
-          {services.map(({ title, description }) => (
-            <ScrollFocus key={title}>
-              <dt>{title}</dt>
-              <dd>{description}</dd>
-            </ScrollFocus>
-          ))}
-        </dl>
+        <div className="services-gallery-controls">
+          <button
+            aria-label="Servicios anteriores"
+            className="services-gallery-arrow"
+            disabled={edges.atStart}
+            onClick={() => page(-1)}
+            type="button"
+          >
+            <ChevronLeft aria-hidden="true" size={22} />
+          </button>
+          <button
+            aria-label="Más servicios"
+            className="services-gallery-arrow"
+            disabled={edges.atEnd}
+            onClick={() => page(1)}
+            type="button"
+          >
+            <ChevronRight aria-hidden="true" size={22} />
+          </button>
+        </div>
       </div>
+
+      <motion.ul
+        className="services-gallery-track"
+        initial="hidden"
+        onScroll={updateEdges}
+        ref={trackRef}
+        viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+        whileInView="visible"
+      >
+        {services.map((service, index) => (
+          <motion.li className="service-card" custom={index} key={service.title} variants={cardVariants}>
+            <Image
+              alt=""
+              className="service-card-image"
+              fill
+              sizes="(max-width: 600px) 80vw, 380px"
+              src={service.image}
+            />
+            <div className="service-card-copy">
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </div>
+            <button
+              aria-haspopup="dialog"
+              aria-label={`Ver detalles de ${service.title}`}
+              className="service-card-open"
+              onClick={(event) => openDetails(service, event.currentTarget)}
+              type="button"
+            >
+              <Plus aria-hidden="true" size={22} strokeWidth={2.2} />
+            </button>
+          </motion.li>
+        ))}
+      </motion.ul>
+
+      <dialog
+        aria-labelledby="service-dialog-title"
+        className="service-dialog"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => {
+          setOpenService(null);
+          if (!skipFocusRestore.current) openerRef.current?.focus({ preventScroll: true });
+          skipFocusRestore.current = false;
+        }}
+        ref={dialogRef}
+      >
+        {openService && (
+          <motion.div
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            className="service-dialog-panel"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.97 }}
+            key={openService.title}
+            transition={{ duration: 0.55, ease: appleEase }}
+          >
+            <button
+              aria-label="Cerrar detalles"
+              className="service-dialog-close"
+              onClick={() => dialogRef.current?.close()}
+              type="button"
+            >
+              <X aria-hidden="true" size={20} />
+            </button>
+            <div className="service-dialog-media">
+              <Image alt="" fill sizes="(max-width: 800px) 100vw, 760px" src={openService.image} />
+            </div>
+            <div className="service-dialog-body">
+              <h3 id="service-dialog-title">{openService.title}</h3>
+              <p className="service-dialog-lead">{openService.description}</p>
+              <div className="service-dialog-facts">
+                <div>
+                  <h4>Ideal para</h4>
+                  <p>{openService.ideal}</p>
+                </div>
+                <div>
+                  <h4>Qué incluye</h4>
+                  <ul>
+                    {openService.includes.map((item) => (
+                      <li key={item}>
+                        <Check aria-hidden="true" size={16} strokeWidth={2.4} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4>Tiempo de entrega</h4>
+                  <p>{openService.turnaround}</p>
+                </div>
+              </div>
+              <button className="landing-action" onClick={() => quote(openService)} type="button">
+                Cotizar este servicio <ArrowRight aria-hidden="true" size={18} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </dialog>
     </section>
   );
 }

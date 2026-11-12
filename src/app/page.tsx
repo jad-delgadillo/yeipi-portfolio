@@ -1,11 +1,9 @@
-import { ArrowRight } from "lucide-react";
 import { ContactCta } from "@/components/contact-cta";
 import { GlassNav } from "@/components/glass-nav";
 import { Hero } from "@/components/hero";
-import { HeadlineReveal } from "@/components/motion/headline-reveal";
-import { ScrollFocus } from "@/components/motion/scroll-highlight";
 import { LoadingExperience } from "@/components/loading-experience";
 import { ProjectsCarousel } from "@/components/projects-carousel";
+import { ProcessSteps } from "@/components/process-steps";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { Reveal } from "@/components/reveal";
 import { ServicesSection, ServicesShowcase } from "@/components/services-section";
@@ -100,25 +98,7 @@ export default function Home() {
             <ProcessTimeline steps={process} />
           </section>
         ) : (
-          <section className="landing-process" id="process" aria-labelledby="process-title">
-            <div className="landing-section-shell">
-              <HeadlineReveal id="process-title" text="Cómo trabajamos" />
-              <ol>
-                {process.map(({ title, text }, index) => (
-                  <li key={title}>
-                    <ScrollFocus className="landing-process-step">
-                      <span aria-hidden="true" className="landing-process-number">{index + 1}</span>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                    </ScrollFocus>
-                  </li>
-                ))}
-              </ol>
-              <a className="landing-action" href="#contact">
-                Cotizar proyecto <ArrowRight aria-hidden="true" size={18} />
-              </a>
-            </div>
-          </section>
+          <ProcessSteps />
         )}
 
         {landingSections.about && (
