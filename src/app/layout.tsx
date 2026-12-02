@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type React from "react";
 import { Instrument_Sans } from "next/font/google";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -41,7 +42,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={instrumentSans.variable}>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

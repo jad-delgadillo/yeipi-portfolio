@@ -1,187 +1,194 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowRight, Copy } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { useState } from "react";
-import { brand } from "@/lib/site-content";
+import { CalEmbed } from "@/components/cal-embed";
+import { HeadlineReveal } from "@/components/motion/headline-reveal";
+import { brand, calLink } from "@/lib/site-content";
 
-type ContactFields = {
-  name: string;
-  contact: string;
-  business: string;
-  project: string;
-  date: string;
-};
-
-const initialFields: ContactFields = {
-  name: "",
-  contact: "",
-  business: "",
-  project: "",
-  date: "",
-};
+const showBookingOption = false;
 
 export function ContactCta() {
-  const [fields, setFields] = useState(initialFields);
-  const [messagePrepared, setMessagePrepared] = useState(false);
+  return calLink ? <BookingCta /> : <EmailCta />;
+}
 
-  function updateField(field: keyof ContactFields, value: string) {
-    setFields((current) => ({ ...current, [field]: value }));
-  }
+/** Book a call straight into JP's calendar. */
+function BookingCta() {
+  const [service, setService] = useState<string>();
+
+  // "Cotizar este servicio" in the services section passes the service along to the booking.
+  useEffect(() => {
+    function prefill(event: Event) {
+      const picked = (event as CustomEvent<{ service?: string }>).detail?.service;
+      if (picked) setService(picked);
+    }
+    window.addEventListener("contact:prefill", prefill);
+    return () => window.removeEventListener("contact:prefill", prefill);
+  }, []);
+
+  return (
+    <section className="contact-cta-section landing-contact booking" id="contact" aria-labelledby="contact-title">
+      <div className="booking-shell">
+        <div className="booking-intro">
+          <HeadlineReveal id="contact-title" text="Hablemos de tu proyecto." />
+          <p>
+            Elige un horario y platicamos de lo que quieres producir, para cuándo
+            y con qué presupuesto. Sin compromiso.
+          </p>
+          {service && (
+            <p className="booking-service">
+              Servicio: <strong>{service}</strong>
+            </p>
+          )}
+        </div>
+
+        <CalEmbed calLink={calLink} notes={service ? `Me interesa: ${service}.` : undefined} />
+
+        <p className="booking-alt">
+          ¿Prefieres escribir? <a href={`mailto:${brand.email}`}>{brand.email}</a> · Guadalajara, México ·
+          Disponible para viajar.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Fallback while there is no booking link: a short note that opens the visitor's email app. */
+function EmailCta() {
+  const [draft, setDraft] = useState("");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const projectRef = useRef<HTMLTextAreaElement>(null);
+
+  // "Cotizar este servicio" in the services section starts the message for the visitor.
+  useEffect(() => {
+    function prefill(event: Event) {
+      const service = (event as CustomEvent<{ service?: string }>).detail?.service;
+      const field = projectRef.current;
+      if (!field || !service) return;
+      const line = `Me interesa: ${service}.`;
+      if (!field.value.includes(line)) field.value = field.value ? `${line}\n${field.value}` : `${line} `;
+      field.setCustomValidity("");
+      setDraft("");
+      field.focus({ preventScroll: true });
+      field.setSelectionRange(field.value.length, field.value.length);
+    }
+    window.addEventListener("contact:prefill", prefill);
+    return () => window.removeEventListener("contact:prefill", prefill);
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const name = String(fields.get("name") ?? "").trim();
+    const project = String(fields.get("project") ?? "").trim();
 
-    const subject = `Nuevo proyecto · ${fields.name}`;
-    const body = [
-      `Nombre: ${fields.name}`,
-      `Contacto: ${fields.contact}`,
-      `Negocio / Instagram: ${fields.business || "No especificado"}`,
-      `Fecha aproximada: ${fields.date || "Por definir"}`,
-      "",
-      "Qué quiere producir:",
-      fields.project,
-    ].join("\n");
+    if (!name || !project) {
+      const field = form.elements.namedItem(!name ? "name" : "project") as
+        HTMLInputElement | HTMLTextAreaElement;
+      field.setCustomValidity(!name ? "Escribe tu nombre." : "Cuéntame un poco sobre tu proyecto.");
+      field.reportValidity();
+      return;
+    }
 
-    setMessagePrepared(true);
+    const subject = `Cotización de proyecto · ${name}`;
+    const body = `Hola, Yeipi. Soy ${name}.\n\n${project}`;
+    setDraft(`Para: ${brand.email}\nAsunto: ${subject}\n\n${body}`);
+    setCopyStatus("idle");
     window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  const bookingHref = `mailto:${brand.email}?subject=${encodeURIComponent("Quiero agendar una llamada")}`;
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("manual");
+    }
+  }
 
   return (
-    <section className="contact-cta-section" id="contact" aria-labelledby="contact-title">
+    <section className="contact-cta-section landing-contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-cta-shell">
-        <aside className="contact-cta-copy">
-          <div className="contact-info-group contact-info-email">
-            <p className="contact-cta-eyebrow">Escríbeme</p>
-            <a href={`mailto:${brand.email}`}>
-              {brand.email}
+        <div className="landing-contact-intro">
+          <HeadlineReveal id="contact-title" text="Cuéntame tu proyecto" />
+          <p>Comparte qué quieres producir y para cuándo. Con eso podemos hablar de ideas, tiempos y presupuesto.</p>
+          <a className="landing-email" href={`mailto:${brand.email}`}>{brand.email}</a>
+          {showBookingOption && (
+            <a href={`mailto:${brand.email}?subject=${encodeURIComponent("Quiero agendar una llamada")}`}>
+              Solicitar una llamada por correo
             </a>
-          </div>
-
-          <div className="contact-info-group">
-            <p className="contact-cta-eyebrow">Hablemos</p>
-            <a className="contact-info-action" href={bookingHref}>
-              Agenda una llamada
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-            <span>15 minutos · sin compromiso</span>
-          </div>
-
-          <div className="contact-info-group">
-            <p className="contact-cta-eyebrow">Encuéntrame</p>
-            <strong>Guadalajara, MX</strong>
-            <span>Disponible para proyectos en todo el mundo.</span>
-          </div>
-
-          <div className="contact-info-group contact-info-services">
-            <p className="contact-cta-eyebrow">Podemos crear</p>
-            <span>Contenido para negocios</span>
-            <span>Eventos y experiencias</span>
-            <span>Fotografía editorial</span>
-          </div>
-        </aside>
-
-        <div className="contact-form-column">
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="contact-form-heading">
-              <div>
-                <h2 id="contact-title">Cuéntame tu proyecto</h2>
-                <p>No necesitas tener la idea resuelta.</p>
-              </div>
-              <span>01—05</span>
-            </div>
-
-            <div className="contact-form-row">
-              <label htmlFor="contact-name">Tu nombre <span>(requerido)</span></label>
-              <input
-                autoComplete="name"
-                id="contact-name"
-                name="name"
-                onChange={(event) => updateField("name", event.target.value)}
-                placeholder="¿Cómo te llamas?"
-                required
-                type="text"
-                value={fields.name}
-              />
-            </div>
-
-            <div className="contact-form-row">
-              <label htmlFor="contact-business">Negocio o Instagram</label>
-              <input
-                id="contact-business"
-                name="business"
-                onChange={(event) => updateField("business", event.target.value)}
-                placeholder="@tu_marca"
-                type="text"
-                value={fields.business}
-              />
-            </div>
-
-            <div className="contact-form-row">
-              <label htmlFor="contact-channel">Email o WhatsApp <span>(requerido)</span></label>
-              <input
-                id="contact-channel"
-                name="contact"
-                onChange={(event) => updateField("contact", event.target.value)}
-                placeholder="¿Dónde te respondo?"
-                required
-                type="text"
-                value={fields.contact}
-              />
-            </div>
-
-            <div className="contact-form-row contact-form-row-message">
-              <label htmlFor="contact-project">¿Qué quieres producir? <span>(requerido)</span></label>
-              <textarea
-                id="contact-project"
-                name="project"
-                onChange={(event) => updateField("project", event.target.value)}
-                placeholder="Un lanzamiento, contenido mensual, un evento..."
-                required
-                rows={4}
-                value={fields.project}
-              />
-            </div>
-
-            <div className="contact-form-row">
-              <label htmlFor="contact-date">Fecha aproximada</label>
-              <input
-                id="contact-date"
-                name="date"
-                onChange={(event) => updateField("date", event.target.value)}
-                placeholder="Mes o fecha tentativa"
-                type="text"
-                value={fields.date}
-              />
-            </div>
-
-            <div className="contact-form-actions">
-              <p>
-                {messagePrepared
-                  ? "El mensaje está listo en tu aplicación de correo."
-                  : "Tus datos están seguros. Respondo personalmente cada proyecto."}
-              </p>
-              <button type="submit">
-                Enviar proyecto
-                <ArrowRight aria-hidden="true" size={18} />
-              </button>
-            </div>
-          </form>
-
-          <div className="contact-booking-card">
-            <CalendarDays aria-hidden="true" size={21} />
-            <div>
-              <span>¿Prefieres agendar directamente?</span>
-              <p>15 minutos · sin compromiso</p>
-            </div>
-            <a href={bookingHref} aria-label="Agendar una llamada por correo">
-              Agendar 15 min
-              <ArrowRight aria-hidden="true" size={17} />
-            </a>
-          </div>
+          )}
+          <p>Guadalajara, México · Disponible para viajar.</p>
         </div>
+
+        <form
+          className="contact-form"
+          method="post"
+          onInput={() => {
+            setDraft("");
+            setCopyStatus("idle");
+          }}
+          onSubmit={handleSubmit}
+        >
+          <div className="contact-form-row">
+            <label htmlFor="contact-name">Tu nombre</label>
+            <input
+              autoComplete="name"
+              id="contact-name"
+              maxLength={100}
+              name="name"
+              onInput={(event) => event.currentTarget.setCustomValidity("")}
+              required
+              type="text"
+            />
+          </div>
+
+          <div className="contact-form-row">
+            <label htmlFor="contact-project">¿Qué quieres producir?</label>
+            <textarea
+              aria-describedby="contact-project-hint"
+              id="contact-project"
+              maxLength={1000}
+              name="project"
+              ref={projectRef}
+              onInput={(event) => event.currentTarget.setCustomValidity("")}
+              required
+              rows={3}
+            />
+            <p id="contact-project-hint">Si ya tienes una fecha o presupuesto, inclúyelos aquí.</p>
+          </div>
+
+          <div className="contact-form-actions">
+            <button aria-describedby="contact-email-hint" type="submit">
+              Abrir borrador de correo <ArrowRight aria-hidden="true" size={18} />
+            </button>
+            <p id="contact-email-hint">Revísalo y envíalo desde tu aplicación de correo.</p>
+          </div>
+
+          {draft && (
+            <div className="contact-draft">
+              <p role="status">
+                {copyStatus === "copied"
+                  ? "Mensaje copiado. Pégalo en un correo para enviarlo."
+                  : "Si tu aplicación de correo no se abrió, puedes copiar el mensaje."}
+              </p>
+              <button onClick={copyDraft} type="button">
+                <Copy aria-hidden="true" size={16} /> Copiar mensaje
+              </button>
+              {copyStatus === "manual" && (
+                <textarea
+                  aria-label="Mensaje preparado para copiar"
+                  onFocus={(event) => event.currentTarget.select()}
+                  readOnly
+                  rows={5}
+                  value={draft}
+                />
+              )}
+            </div>
+          )}
+        </form>
       </div>
     </section>
   );

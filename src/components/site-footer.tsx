@@ -6,7 +6,7 @@ const footerGroups = [
     title: "Trabajo",
     links: [
       { label: "Proyectos", href: "#work" },
-      { label: "Marcas", href: "#work" },
+      { label: "Marcas", href: "#clients" },
       { label: "Lo que puedes pedir", href: "#services" },
       { label: "Cómo trabajamos", href: "#process" },
     ],
