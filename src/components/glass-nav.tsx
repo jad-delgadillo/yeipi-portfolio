@@ -2,10 +2,11 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { brand } from "@/lib/site-content";
+import { brand, calLink } from "@/lib/site-content";
 import { appleEase } from "@/components/motion/headline-reveal";
 
 const links = [
+  { label: "Reel", href: "#reel" },
   { label: "Proyectos", href: "#work" },
   { label: "Servicios", href: "#services" },
   { label: "Proceso", href: "#process" },
@@ -45,7 +46,7 @@ export function GlassNav() {
               ))}
             </nav>
             <a className="glass-nav-cta" href="#contact">
-              Cotizar
+              {calLink ? "Agendar" : "Cotizar"}
             </a>
           </div>
         </motion.header>

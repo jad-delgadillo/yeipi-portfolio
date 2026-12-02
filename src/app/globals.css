@@ -19,7 +19,7 @@
   --white: #fffdf8;
   --muted: #74746d;
   --line: rgba(25, 25, 28, 0.12);
-  --accent: #ff5a3d;
+  --accent: #0870f9;
   --surface-dark: #131315;
   --surface-dark-raised: #18181a;
   --surface-dark-field: #202022;
@@ -50,7 +50,7 @@ body {
   margin: 0;
   background:
     radial-gradient(circle at 16% 6%, rgba(216, 230, 255, 0.92), transparent 32rem),
-    radial-gradient(circle at 88% 12%, rgba(255, 90, 61, 0.24), transparent 27rem),
+    radial-gradient(circle at 88% 12%, rgba(8, 112, 249, 0.24), transparent 27rem),
     linear-gradient(135deg, var(--mint), var(--paper) 44%, #ddded8);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -803,7 +803,7 @@ button {
 
 .profile-hero-card {
   background:
-    radial-gradient(circle at 74% 44%, rgba(255, 90, 61, 0.16), transparent 15rem),
+    radial-gradient(circle at 74% 44%, rgba(8, 112, 249, 0.16), transparent 15rem),
     linear-gradient(180deg, rgba(19, 19, 21, 0.72), rgba(5, 5, 7, 0.84));
   border-radius: 36px;
   margin: auto 0 0;
@@ -914,7 +914,7 @@ button {
 }
 
 .ghost-action {
-  background: #F9583C;
+  background: #0870f9;
   color: var(--white);
 }
 
@@ -1144,7 +1144,7 @@ button {
   background:
     radial-gradient(circle at 15% 25%, rgba(220, 238, 233, 0.9), transparent 32rem),
     radial-gradient(circle at 85% 75%, rgba(216, 230, 255, 0.9), transparent 32rem),
-    radial-gradient(circle at 50% 50%, rgba(255, 90, 61, 0.07), transparent 26rem),
+    radial-gradient(circle at 50% 50%, rgba(8, 112, 249, 0.07), transparent 26rem),
     var(--paper);
   background-size: 140% 140%;
   animation: story-gradient-shift 18s ease-in-out infinite;
@@ -1803,8 +1803,8 @@ button {
 
 .service-mobile-action-icon {
   align-items: center;
-  background: rgba(255, 90, 61, 0.08);
-  border: 1px solid rgba(255, 90, 61, 0.65);
+  background: rgba(8, 112, 249, 0.08);
+  border: 1px solid rgba(8, 112, 249, 0.65);
   border-radius: 999px;
   display: flex;
   height: 44px;
@@ -2427,7 +2427,7 @@ button {
 }
 
 .about-signals {
-  border-top: 1px solid #FE5A3D;
+  border-top: 1px solid #0870f9;
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
@@ -2854,7 +2854,7 @@ button {
 
 .contact-form {
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 90, 61, 0.13), transparent 24rem),
+    radial-gradient(circle at 100% 0%, rgba(8, 112, 249, 0.13), transparent 24rem),
     var(--paper);
   border-radius: clamp(24px, 3vw, 38px);
   box-shadow: 0 38px 100px rgba(0, 0, 0, 0.36);
@@ -2923,7 +2923,7 @@ button {
 }
 
 .contact-form-row:focus-within {
-  border-color: rgba(255, 90, 61, 0.5);
+  border-color: rgba(8, 112, 249, 0.5);
 }
 
 .contact-form-row:focus-within label {
@@ -3610,7 +3610,7 @@ button {
 
   .profile-hero-card {
     background:
-      radial-gradient(circle at 82% 42%, rgba(255, 90, 61, 0.18), transparent 10rem),
+      radial-gradient(circle at 82% 42%, rgba(8, 112, 249, 0.18), transparent 10rem),
       linear-gradient(180deg, rgba(18, 18, 20, 0.68), rgba(5, 5, 7, 0.82));
     margin-bottom: 0;
     padding: 18px;
@@ -3959,7 +3959,7 @@ button {
   }
 
   .sticky-section-cta {
-    background: #F9583C;
+    background: #0870f9;
     color: var(--white);
     gap: 5px;
   }
@@ -4224,7 +4224,7 @@ button {
 
 .story-hud-rec-dot {
   animation: story-rec-blink 1.5s ease-in-out infinite;
-  background-color: rgba(249, 88, 60, 0.7);
+  background-color: rgba(8, 112, 249, 0.7);
 }
 
 /* Audio VU Meter */
@@ -4631,7 +4631,8 @@ html:has(.works-reel-dialog[open]) {
   }
 
   .works-reels-header {
-    display: block;
+    display: grid;
+    justify-items: center;
   }
 
   .works-reels-stage {
@@ -4781,7 +4782,7 @@ html:has(.works-reel-dialog[open]) {
 .project-story-shell {
   --project-detail-line: rgba(255, 253, 248, 0.14);
   background:
-    radial-gradient(circle at 90% 8%, rgba(255, 90, 61, 0.09), transparent 30rem),
+    radial-gradient(circle at 90% 8%, rgba(8, 112, 249, 0.09), transparent 30rem),
     #141416;
   color: var(--white);
   padding: clamp(80px, 11vw, 160px) clamp(18px, 5vw, 72px);
@@ -4895,7 +4896,7 @@ html:has(.works-reel-dialog[open]) {
 
 .project-deliverables {
   background:
-    radial-gradient(circle at 86% 20%, rgba(255, 90, 61, 0.22), transparent 25rem),
+    radial-gradient(circle at 86% 20%, rgba(8, 112, 249, 0.22), transparent 25rem),
     var(--night-2);
   border-radius: clamp(22px, 3vw, 42px);
   color: var(--white);
@@ -5799,22 +5800,6 @@ html:has(.works-reel-dialog[open]) {
   text-align: center;
 }
 
-.landing-client-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(12px, 1.7vw, 24px);
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.landing-client-logos li {
-  align-items: center;
-  display: flex;
-  flex: 0 1 clamp(58px, 7vw, 100px);
-  height: clamp(32px, 5vw, 54px);
-  justify-content: center;
-}
-
 .landing-client-logos img {
   height: 100%;
   object-fit: contain;
@@ -5913,7 +5898,7 @@ html:has(.works-reel-dialog[open]) {
 }
 
 .landing-process li::marker {
-  color: #ff8b76;
+  color: #5ea2ff;
   font-weight: var(--weight-bold);
 }
 
@@ -6014,7 +5999,7 @@ html:has(.works-reel-dialog[open]) {
 .landing-hero :focus-visible,
 .landing-action:focus-visible,
 .landing-contact :focus-visible {
-  outline: 2px solid #ff8b76;
+  outline: 2px solid #5ea2ff;
   outline-offset: 3px;
 }
 
@@ -6065,6 +6050,7 @@ html:has(.works-reel-dialog[open]) {
 ------------------------------------------------------------------- */
 :root {
   --canvas: #000;
+  --landing-accent: #0870f9;
   --tile: #1d1d1f;
   --text-1: #f5f5f7;
   --text-2: #86868b;
@@ -6098,8 +6084,10 @@ main [id] {
 .headline-word-mask {
   display: inline-block;
   margin-block: -0.1em -0.16em;
+  margin-inline: -0.1em;
   overflow: hidden;
   padding-block: 0.1em 0.16em;
+  padding-inline: 0.1em;
   vertical-align: top;
 }
 
@@ -6155,9 +6143,9 @@ main [id] {
 }
 
 .glass-nav-cta {
-  background: var(--accent);
+  background: var(--landing-accent);
   border-radius: var(--pill);
-  color: #000;
+  color: #fff;
   font-size: 0.8rem;
   font-weight: var(--weight-semibold);
   padding: 6px 14px;
@@ -6169,7 +6157,7 @@ main [id] {
 }
 
 .glass-nav :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--landing-accent);
   outline-offset: 3px;
 }
 
@@ -6305,18 +6293,123 @@ main [id] {
   font-weight: 500;
 }
 
+.landing-clients-header {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  margin-bottom: 14px;
+}
+
+.landing-clients-header h2 {
+  grid-column: 2;
+}
+
+.landing-clients-pause {
+  background: var(--tile);
+  border-radius: 50%;
+  color: var(--text-1);
+  cursor: pointer;
+  display: grid;
+  height: 44px;
+  place-items: center;
+  width: 44px;
+}
+
+.landing-clients-pause:focus-visible {
+  outline: 2px solid var(--landing-accent);
+  outline-offset: 3px;
+}
+
+.landing-clients-marquee {
+  --client-logo-gap: clamp(28px, 4vw, 60px);
+  cursor: grab;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.landing-clients-marquee[data-dragging] {
+  cursor: grabbing;
+}
+
+.landing-client-track {
+  animation: landingClientMarquee var(--client-marquee-duration, 30s) linear infinite paused;
+  display: flex;
+  width: max-content;
+}
+
+.landing-clients-marquee[data-visible]:not([data-paused], [data-dragging]) .landing-client-track {
+  animation-play-state: running;
+}
+
 .landing-client-logos {
-  gap: clamp(18px, 3vw, 44px);
-  margin-top: 26px;
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--client-logo-gap);
+  padding-inline-end: var(--client-logo-gap);
 }
 
 .landing-client-logos li {
+  align-items: center;
+  display: flex;
+  flex: none;
+  height: clamp(32px, 5vw, 54px);
+  justify-content: center;
   opacity: 0.62;
-  transition: opacity 300ms ease;
+  transition: opacity 250ms ease;
+  width: clamp(68px, 8vw, 112px);
 }
 
-.landing-client-logos li:hover {
-  opacity: 1;
+@media (hover: hover) {
+  .landing-clients-marquee[data-visible]:hover .landing-client-track {
+    animation-play-state: paused;
+  }
+
+  .landing-client-logos li:hover {
+    opacity: 1;
+  }
+}
+
+@keyframes landingClientMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-clients-header {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .landing-clients-pause,
+  .landing-client-logos[aria-hidden] {
+    display: none;
+  }
+
+  .landing-clients-marquee {
+    cursor: auto;
+    mask-image: none;
+    touch-action: auto;
+  }
+
+  .landing-client-track {
+    animation: none;
+    width: auto;
+  }
+
+  .landing-client-logos {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline-end: 0;
+  }
+
+  .landing-client-logos li {
+    transition: none;
+  }
 }
 
 /* Statement */
@@ -6356,6 +6449,13 @@ main [id] {
 
 .works-reels-header #works-reels-title {
   padding-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .works-reels-header {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
 }
 
 .works-reels-filters {
@@ -6791,7 +6891,7 @@ html:has(.service-dialog[open]) {
 }
 
 .process-rail-fill {
-  background: var(--accent);
+  background: var(--landing-accent);
   border-radius: inherit;
   height: 100%;
   transform-origin: top;
@@ -6837,9 +6937,9 @@ html:has(.service-dialog[open]) {
 
 .process-step[data-state="active"] .process-node,
 .process-step[data-state="done"] .process-node {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #000;
+  background: var(--landing-accent);
+  border-color: var(--landing-accent);
+  color: #fff;
 }
 
 .process-step h3 {
@@ -7015,7 +7115,7 @@ html:has(.service-dialog[open]) {
 .landing-contact .contact-form-row textarea:focus {
   background: #000;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(255, 90, 61, 0.22);
+  box-shadow: 0 0 0 4px rgba(8, 112, 249, 0.22);
   outline: none;
 }
 
@@ -7095,4 +7195,666 @@ html:has(.service-dialog[open]) {
 
 .landing-contact-intro {
   gap: 20px;
+}
+
+/* ------------------------------------------------------------------
+   Demo reel: a vertical film in a viewfinder frame
+------------------------------------------------------------------- */
+.reel-section {
+  background: var(--canvas);
+  position: relative;
+}
+
+.reel-sticky {
+  padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 54px);
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .reel-section {
+    height: 230svh;
+  }
+
+  .reel-sticky {
+    align-items: center;
+    display: flex;
+    height: 100svh;
+    overflow: clip;
+    padding-block: 64px 24px;
+    position: sticky;
+    top: 0;
+  }
+}
+
+.reel-stage {
+  align-items: center;
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin-inline: auto;
+  max-width: 1240px;
+  width: 100%;
+}
+
+.reel-copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.reel-eyebrow,
+.reel-chapters > p {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.reel-copy h2 {
+  color: var(--text-1);
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.reel-lede {
+  color: var(--text-2);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 34ch;
+}
+
+.reel-cta {
+  margin-top: 8px;
+}
+
+.reel-frame {
+  aspect-ratio: 9 / 16;
+  background: #0b0b0c;
+  border-radius: 36px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 120px rgba(8, 112, 249, 0.18);
+  height: min(82svh, 820px);
+  overflow: hidden;
+  position: relative;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.reel-frame video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.reel-frame::after {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 22%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 26%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.reel-hud {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  inset: 0;
+  justify-content: space-between;
+  letter-spacing: 0.06em;
+  padding: 20px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.reel-hud-top,
+.reel-hud-bottom {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.reel-rec {
+  align-items: center;
+  display: inline-flex;
+  gap: 7px;
+}
+
+.reel-rec-dot {
+  animation: reel-rec-blink 1.6s steps(1, end) infinite;
+  background: var(--landing-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(8, 112, 249, 0.9);
+  height: 8px;
+  width: 8px;
+}
+
+@keyframes reel-rec-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.reel-timecode {
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.reel-chip {
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--pill);
+  flex-shrink: 0;
+  letter-spacing: 0;
+  padding: 6px 12px;
+}
+
+.reel-progress {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  flex: 1;
+  height: 3px;
+  max-width: 50%;
+  overflow: hidden;
+}
+
+.reel-progress > span {
+  background: #fff;
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.reel-frame-play {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  z-index: 3;
+}
+
+.reel-frame-play > span {
+  align-items: center;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  height: 72px;
+  justify-content: center;
+  opacity: 0;
+  padding-left: 3px;
+  transform: scale(0.85);
+  transition:
+    opacity 320ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  width: 72px;
+}
+
+.reel-frame-play:hover > span,
+.reel-frame-play:focus-visible > span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reel-frame-play:focus-visible {
+  outline: 2px solid var(--landing-accent);
+  outline-offset: -6px;
+  border-radius: inherit;
+}
+
+@media (hover: none) {
+  .reel-frame-play > span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reel-chapters {
+  display: grid;
+  gap: 18px;
+  justify-items: end;
+  text-align: right;
+}
+
+.reel-chapters ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reel-chapters li {
+  color: rgba(245, 245, 247, 0.26);
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  transition: color 420ms ease;
+}
+
+.reel-chapters li[data-active] {
+  color: var(--text-1);
+}
+
+.reel-chapters li {
+  position: relative;
+}
+
+.reel-chapters li[data-active]::after {
+  background: var(--landing-accent);
+  border-radius: 50%;
+  content: "";
+  height: 8px;
+  position: absolute;
+  right: -20px;
+  top: calc(50% - 4px);
+  width: 8px;
+}
+
+/* Full reel dialog */
+.reel-dialog {
+  background: transparent;
+  border: 0;
+  height: 100svh;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  width: 100vw;
+}
+
+.reel-dialog[open] {
+  animation: reel-dialog-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: grid;
+  place-items: center;
+}
+
+.reel-dialog::backdrop {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.reel-dialog-body {
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  height: min(92svh, calc((100vw - 32px) * 16 / 9));
+  overflow: hidden;
+}
+
+.reel-dialog-body video {
+  background: #000;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.reel-dialog-close {
+  align-items: center;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.14);
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  top: clamp(16px, 3vw, 32px);
+  transition: background 220ms ease;
+  width: 44px;
+}
+
+.reel-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.reel-dialog-close:focus-visible {
+  outline: 2px solid var(--landing-accent);
+  outline-offset: 3px;
+}
+
+@keyframes reel-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 899px) {
+  .reel-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .reel-copy {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .reel-lede {
+    max-width: 40ch;
+  }
+
+  .reel-frame {
+    height: auto;
+    width: min(100%, 420px);
+  }
+
+  .reel-chapters {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-rec-dot {
+    animation: none;
+  }
+
+  .reel-dialog[open] {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   About JP
+------------------------------------------------------------------- */
+.about-jp {
+  background: var(--canvas);
+  padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 54px);
+}
+
+.about-jp-shell {
+  align-items: center;
+  display: grid;
+  gap: clamp(36px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-inline: auto;
+  max-width: 1120px;
+}
+
+.about-jp-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  will-change: clip-path;
+}
+
+.about-jp-image {
+  height: 100%;
+  position: absolute;
+  width: 100%;
+}
+
+.about-jp-image img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.about-jp-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.about-jp-eyebrow {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.about-jp-copy h2 {
+  color: var(--text-1);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.about-jp-lede {
+  color: var(--text-1);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 0;
+  max-width: 30ch;
+}
+
+.about-jp-body {
+  color: var(--text-2);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 38ch;
+}
+
+.about-jp-facts {
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0 0;
+  width: 100%;
+}
+
+.about-jp-facts > div {
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+}
+
+.about-jp-facts > div:nth-child(odd) {
+  padding-right: 16px;
+}
+
+.about-jp-facts dt {
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.about-jp-facts dd {
+  color: var(--text-1);
+  font-size: 0.98rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.about-jp-link {
+  align-items: center;
+  color: var(--landing-accent);
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.about-jp-link svg {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-jp-link:hover svg {
+  transform: translateX(4px);
+}
+
+.about-jp-link:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--landing-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  .about-jp-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .about-jp-media {
+    margin-inline: auto;
+    max-width: 480px;
+    width: 100%;
+  }
+}
+
+.landing-hero-work {
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------
+   Booking (Cal.com inline)
+------------------------------------------------------------------- */
+.booking-shell {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  margin-inline: auto;
+  max-width: 1120px;
+}
+
+.booking-intro {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  margin-inline: auto;
+  max-width: 720px;
+  text-align: center;
+}
+
+.booking-intro h2 {
+  color: var(--text-1);
+  font-size: clamp(2.4rem, 5.6vw, 5rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.booking-intro > p {
+  color: var(--text-2);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 46ch;
+}
+
+.booking-intro .booking-service {
+  background: rgba(8, 112, 249, 0.14);
+  border-radius: var(--pill);
+  color: var(--text-1);
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+.cal-embed {
+  background: transparent;
+  border-radius: 28px;
+  min-height: 560px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cal-embed-mount,
+.cal-embed-target {
+  height: 100%;
+  overflow: auto;
+  width: 100%;
+}
+
+.cal-embed-mount {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.cal-embed[data-ready] .cal-embed-mount {
+  opacity: 1;
+}
+
+.cal-embed-skeleton {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 2fr;
+  inset: clamp(20px, 3vw, 36px);
+  position: absolute;
+}
+
+.cal-embed-skeleton span {
+  animation: cal-skeleton 1.6s ease-in-out infinite;
+  background: var(--tile);
+  border-radius: 18px;
+}
+
+.cal-embed-skeleton span:nth-child(3) {
+  display: none;
+}
+
+@keyframes cal-skeleton {
+  50% {
+    background: #262628;
+  }
+}
+
+.booking-alt {
+  color: var(--text-2);
+  font-size: 0.92rem;
+  margin: 0;
+  text-align: center;
+}
+
+.booking-alt a {
+  color: var(--text-1);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 3px;
+}
+
+.booking-alt a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 767px) {
+  .cal-embed-skeleton {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-embed-skeleton span {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .reel-frame-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
 }

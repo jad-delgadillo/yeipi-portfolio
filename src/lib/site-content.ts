@@ -18,6 +18,38 @@ export const heroVideo = {
     "https://pub-d24c6b501d254fb2949ddc37e644d121.r2.dev/videos/restaurantes%20y%20bares/habanero%20negro/poster.jpg",
 };
 
+// Vertical 9:16 demo reel. The preview is a light muted loop; the full file has sound.
+export const demoReel = {
+  title: "Demo reel 2026",
+  preview: "/videos/reel/reel-preview.mp4",
+  full: "/videos/reel/reel-1080.mp4",
+  poster: "/videos/reel/poster.jpg",
+  // What is on screen at each second of the reel, so the chapter list follows the film.
+  chapters: [
+    { from: 0, label: "Marcas" },
+    { from: 2, label: "Deporte" },
+    { from: 6, label: "Gastronomía" },
+    { from: 7, label: "Autos" },
+    { from: 11, label: "Bodas" },
+    { from: 15, label: "Gastronomía" },
+    { from: 23, label: "Eventos" },
+    { from: 25, label: "Autos" },
+    { from: 26, label: "Gastronomía" },
+    { from: 27, label: "Deporte" },
+    { from: 32, label: "Autos" },
+    { from: 34, label: "Marcas" },
+  ],
+};
+
+export const reelCategories = ["Marcas", "Deporte", "Autos", "Bodas", "Gastronomía", "Eventos"];
+
+export const about = {
+  name: "JP",
+  photo: "/images/jp.jpg",
+};
+
+export { calLink } from "@/lib/site-config";
+
 export const heroFrames = [
   {
     src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85",

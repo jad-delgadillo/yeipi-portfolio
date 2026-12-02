@@ -5,7 +5,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { HeadlineReveal } from "@/components/motion/headline-reveal";
-import { process as steps } from "@/lib/site-content";
+import { calLink, process as steps } from "@/lib/site-content";
 
 /**
  * Steps scroll past a pinned media panel. A rail fills as the reader moves
@@ -89,7 +89,7 @@ export function ProcessSteps() {
         </div>
 
         <a className="landing-action process-action" href="#contact">
-          Cotizar proyecto <ArrowRight aria-hidden="true" size={18} />
+          {calLink ? "Agendar una llamada" : "Cotizar proyecto"} <ArrowRight aria-hidden="true" size={18} />
         </a>
       </div>
     </section>

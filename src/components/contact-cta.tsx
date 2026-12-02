@@ -3,12 +3,59 @@
 import { ArrowRight, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { CalEmbed } from "@/components/cal-embed";
 import { HeadlineReveal } from "@/components/motion/headline-reveal";
-import { brand } from "@/lib/site-content";
+import { brand, calLink } from "@/lib/site-content";
 
 const showBookingOption = false;
 
 export function ContactCta() {
+  return calLink ? <BookingCta /> : <EmailCta />;
+}
+
+/** Book a call straight into JP's calendar. */
+function BookingCta() {
+  const [service, setService] = useState<string>();
+
+  // "Cotizar este servicio" in the services section passes the service along to the booking.
+  useEffect(() => {
+    function prefill(event: Event) {
+      const picked = (event as CustomEvent<{ service?: string }>).detail?.service;
+      if (picked) setService(picked);
+    }
+    window.addEventListener("contact:prefill", prefill);
+    return () => window.removeEventListener("contact:prefill", prefill);
+  }, []);
+
+  return (
+    <section className="contact-cta-section landing-contact booking" id="contact" aria-labelledby="contact-title">
+      <div className="booking-shell">
+        <div className="booking-intro">
+          <HeadlineReveal id="contact-title" text="Hablemos de tu proyecto." />
+          <p>
+            Elige un horario y platicamos de lo que quieres producir, para cuándo
+            y con qué presupuesto. Sin compromiso.
+          </p>
+          {service && (
+            <p className="booking-service">
+              Servicio: <strong>{service}</strong>
+            </p>
+          )}
+        </div>
+
+        <CalEmbed calLink={calLink} notes={service ? `Me interesa: ${service}.` : undefined} />
+
+        <p className="booking-alt">
+          ¿Prefieres escribir? <a href={`mailto:${brand.email}`}>{brand.email}</a> · Guadalajara, México ·
+          Disponible para viajar.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Fallback while there is no booking link: a short note that opens the visitor's email app. */
+function EmailCta() {
   const [draft, setDraft] = useState("");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "manual">("idle");
   const projectRef = useRef<HTMLTextAreaElement>(null);

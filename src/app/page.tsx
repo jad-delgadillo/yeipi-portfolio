@@ -1,3 +1,4 @@
+import { AboutJp } from "@/components/about-jp";
 import { ContactCta } from "@/components/contact-cta";
 import { GlassNav } from "@/components/glass-nav";
 import { Hero } from "@/components/hero";
@@ -5,6 +6,7 @@ import { LoadingExperience } from "@/components/loading-experience";
 import { ProjectsCarousel } from "@/components/projects-carousel";
 import { ProcessSteps } from "@/components/process-steps";
 import { ProcessTimeline } from "@/components/process-timeline";
+import { ReelSection } from "@/components/reel-section";
 import { Reveal } from "@/components/reveal";
 import { ServicesSection, ServicesShowcase } from "@/components/services-section";
 import { TextReveal } from "@/components/text-reveal";
@@ -60,6 +62,8 @@ export default function Home() {
         </div>
 
         <SelectedClients />
+
+        <ReelSection />
 
         <StatementSection />
 
@@ -139,6 +143,8 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        <AboutJp />
 
         <ContactCta />
       </div>

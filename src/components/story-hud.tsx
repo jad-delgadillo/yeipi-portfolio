@@ -87,7 +87,7 @@ export function StoryHud() {
         <div className="flex items-center gap-2">
           <span className="story-hud-meta-label text-[8px] uppercase tracking-widest">REC STATE</span>
           <div className="flex items-center gap-1.5 font-bold story-hud-rec-val">
-            <span className="story-hud-rec-dot w-2 h-2 rounded-full bg-[#F9583C]"></span>
+            <span className="story-hud-rec-dot w-2 h-2 rounded-full bg-[#0870f9]"></span>
             REC
           </div>
         </div>

@@ -4,7 +4,7 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { appleEase, HeadlineReveal } from "@/components/motion/headline-reveal";
-import { brand, heroVideo } from "@/lib/site-content";
+import { brand, calLink, heroVideo } from "@/lib/site-content";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -79,6 +79,7 @@ export function Hero() {
           <motion.header className="landing-hero-nav" {...enter(0.1)}>
             <a href="#top">{brand.name}</a>
             <nav aria-label="Navegación principal">
+              <a href="#reel">Reel</a>
               <a href="#work">Proyectos</a>
               <a href="#services">Servicios</a>
               <a href="#contact">Contacto</a>
@@ -101,9 +102,11 @@ export function Hero() {
             </motion.p>
             <motion.div className="landing-hero-actions" {...enter(1.1)}>
               <a className="landing-action" href="#contact">
-                Cotizar proyecto <ArrowRight aria-hidden="true" size={17} />
+                {calLink ? "Agendar llamada" : "Cotizar proyecto"} <ArrowRight aria-hidden="true" size={17} />
               </a>
-              <a className="landing-hero-work" href="#work">Ver proyectos</a>
+              <a className="landing-hero-work" href="#reel">
+                <Play aria-hidden="true" fill="currentColor" size={13} /> Ver el reel
+              </a>
             </motion.div>
           </motion.div>
 
